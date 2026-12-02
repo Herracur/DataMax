@@ -298,7 +298,12 @@ function DataStore:Destroy(): ()
 	if self.Destroyed then 
 		self:Debug("warn", "DataStore Destroying not again Destroy")
 		return 
-	end 
+	end
+	
+	if self.LoadState == nil and self.LoadState ~= false and self.LoadState ~= true then
+		self:WaitForLoad(3)
+	end
+
 	self.Destroyed = true
 
 	if self.AutoSave then
