@@ -1,5 +1,3 @@
-local Types = {}
-
 export type DefaultTableValues = {
 	[string]: any,
 	-- ... Add as much as you like
@@ -87,5 +85,3 @@ export type TableConfig = {
 }
 
 export type DataStoreConfig = OneValueConfig | TableConfig
-
-return Types
