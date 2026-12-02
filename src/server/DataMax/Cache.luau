@@ -22,8 +22,7 @@ function Cache:IsHaveCache(): (boolean, Types.StoreType)
 end
 
 function Cache:GetCache(): any
-	local hasCache = self:IsHaveCache()
-	if hasCache == false then
+	if const hasCache = self:IsHaveCache(); not hasCache then
 		return nil
 	end
 
@@ -32,7 +31,7 @@ end
 
 function Cache:AddCache(data: any, key: string?): ()
 	local hasCache, storeType = self:IsHaveCache()
-	if hasCache == false then
+	if not hasCache then
 		return nil
 	end
 
@@ -51,7 +50,7 @@ end
 
 function Cache:SetCache(data: any): ()
 	local hasCache, storeType = self:IsHaveCache()
-	if hasCache == false then
+	if not hasCache  then
 		return nil
 	end
 
@@ -70,7 +69,7 @@ end
 
 function Cache:ClearCache(): ()
 	local hasCache, storeType = self:IsHaveCache()
-	if hasCache == false then
+	if not hasCache then
 		return
 	end
 
@@ -85,7 +84,7 @@ end
 
 function Cache:RemoveDataFromCache(dataOrIndex: any?, key: string?): ()
 	local hasCache, storeType = self:IsHaveCache()
-	if hasCache == false then
+	if not hasCache then
 		return
 	end
 
@@ -111,7 +110,7 @@ function Cache:CacheToSaveData(deleteOldDataAndOnlyAddCache: boolean?): ()
 	self = self :: any
 
 	local hasCache, storeType = self:IsHaveCache()
-	if hasCache == false then
+	if not hasCache then
 		return
 	end
 

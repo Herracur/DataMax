@@ -3,7 +3,7 @@ local global = ReplicatedStorage:WaitForChild("global")
 
 local Types = require(global:WaitForChild("GeneralDataTypes"))
 
-local function decideTableType(table: { any }): Types.WhichTypeToSave
+export function decideTableType(table: { any }): Types.WhichTypeToSave
 	if next(table) == nil then
 		error("Cannot decide table type for an empty table. Please provide a non-empty table.")
 	end
@@ -29,7 +29,3 @@ local function decideTableType(table: { any }): Types.WhichTypeToSave
 
 	return "Auto"
 end
-
-return {
-    decideTableType = decideTableType,
-}

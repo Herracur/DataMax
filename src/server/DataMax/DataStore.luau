@@ -29,12 +29,13 @@ local Instances: { [string]: Types.InstanceData } = {}
 DataStore.__index = DataStore
 
 -- Variables
-local LOAD_DATA_TRY_LIMIT = 3
-local SAVE_DATA_TRY_LIMIT = 3
-local SESSION_LEASE_SECONDS = 300
-local SESSION_HEARTBEAT_INTERVAL = 60
 local SessionTokens: { [string]: string } = {}
 local SessionHeartbeats: { [string]: thread } = {}
+
+const LOAD_DATA_TRY_LIMIT = 3
+const SAVE_DATA_TRY_LIMIT = 3
+const SESSION_LEASE_SECONDS = 300
+const SESSION_HEARTBEAT_INTERVAL = 60
 
 -- Helper functions
 local Helper = require(DataMax:WaitForChild("Helper"))
@@ -98,6 +99,7 @@ function DataStore.new(player: Player, store: DataStore, config: Types.DataStore
 		warn(`DataStore instance already exists for player: {player.Name} and store: {store.Name}`)
 		return nil
 	end
+
 	local key = `{tostring(player.UserId)}`
 
 	local self = setmetatable({}, DataStore) :: any
@@ -300,7 +302,7 @@ function DataStore:Destroy(): ()
 		return 
 	end
 	
-	if self.LoadState == nil and self.LoadState ~= false and self.LoadState ~= true then
+	if self.LoadState == nil and (self.LoadState ~= false or self.LoadState ~= true) then
 		self:WaitForLoad(3)
 	end
 
